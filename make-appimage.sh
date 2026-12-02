@@ -8,9 +8,6 @@ export OUTPATH=./dist
 export ADD_HOOKS="self-updater.hook"
 export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}|latest|*$ARCH.AppImage.zsync"
 export ICON="$PWD"/zed.app/share/icons/hicolor/512x512/apps/zed.png
-# The upstream 512x512 PNG is ~168 KB and does not fit the fixed 128 KiB
-# metadata sidecar. Optimize it in place; keep the 512x512 resolution.
-oxipng -o max --strip safe "$ICON"
 export DESKTOP="$PWD"/zed.app/share/applications/dev.zed.Zed.desktop
 export DEPLOY_VULKAN=1
 export URUNTIME_PRELOAD=1

@@ -24,4 +24,7 @@ fi
 tar xfv ./zed-linux*.gz
 rm -f ./zed-linux*.gz
 
+# Optimize the 512x512 icon in place so the fixed 128 KiB sidecar fits.
+oxipng -o max --strip safe "$PWD"/zed.app/share/icons/hicolor/512x512/apps/zed.png
+
 awk -F'/' '/Location:/{print $(NF-1); exit}' /tmp/download.log > ~/version
