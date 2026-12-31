@@ -13,6 +13,7 @@ export DEPLOY_VULKAN=1
 export URUNTIME_PRELOAD=1
 export ZED_ALLOW_ROOT=true
 export STARTUPWMCLASS=dev.zed.Zed
+export ANYLINUX_INTERCEPT_EXECVE_PATHS='${XDG_DATA_HOME:-$HOME/.local/share}'
 
 # Deploy dependencies
 LD_LIBRARY_PATH=./zed.app/lib quick-sharun \
@@ -20,10 +21,6 @@ LD_LIBRARY_PATH=./zed.app/lib quick-sharun \
 				/usr/bin/env  \
 				/usr/lib/libstdc++.so*
 ln -s bin ./AppDir/libexec
-
-cc -shared -fPIC -O2 -o ./AppDir/lib/execve-sharun-hack.so execve-sharun-hack.c -ldl
-echo 'execve-sharun-hack.so' >> ./AppDir/.preload
-echo 'export ANYLINUX_EXECVE_WRAP_PATHS="$DATADIR"' >> ./AppDir/bin/execve-wrap-path.hook
 
 # Turn AppDir into AppImage
 quick-sharun --make-appimage
